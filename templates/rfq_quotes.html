@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel">
+    <h2>Quotes for: {{ rfq.title }}</h2>
+    <p>{{ rfq.description }}</p>
+    <p class="meta">Quantity: {{ rfq.quantity }} | Deadline: {{ rfq.deadline }}</p>
+    <a class="btn ghost" href="{{ url_for('buyer_dashboard') }}">Back to Dashboard</a>
+</section>
+
+<section class="panel">
+    {% if quotes %}
+        <div class="stack">
+            {% for quote in quotes %}
+                <div class="card">
+                    <h3>{{ quote.supplier_company }}</h3>
+                    <p>Contact: {{ quote.supplier_name }}</p>
+                    <p>Amount: {{ quote.currency }} {{ '%.2f'|format(quote.amount) }}</p>
+                    <p>{{ quote.message }}</p>
+                    <p><span class="chip {{ quote.status }}">{{ quote.status }}</span></p>
+                    <form method="post" action="{{ url_for('set_quote_decision', rfq_id=rfq.rfq_id, quote_id=quote.quote_id) }}" class="decision-row">
+                        <button type="submit" class="btn" name="action" value="accept">Accept</button>
+                        <button type="submit" class="btn danger" name="action" value="reject">Reject</button>
+                    </form>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="muted">No quotes have been submitted for this RFQ yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

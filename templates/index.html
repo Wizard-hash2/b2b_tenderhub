@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <h1>B2B RFQ Platform</h1>
+    <p>Buyers post RFQs and suppliers submit quotes in one lightweight workflow.</p>
+    <div class="hero-actions">
+        <a class="btn" href="{{ url_for('signup') }}">Create Account</a>
+        <a class="btn ghost" href="{{ url_for('login') }}">Login</a>
+    </div>
+</section>
+{% endblock %}

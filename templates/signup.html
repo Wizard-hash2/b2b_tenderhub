@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel auth-panel">
+    <h2>Create Account</h2>
+    <form method="post" class="form-grid">
+        <label>
+            Full Name
+            <input type="text" name="full_name" required>
+        </label>
+        <label>
+            Company Name
+            <input type="text" name="company_name" required>
+        </label>
+        <label>
+            Email
+            <input type="email" name="email" required>
+        </label>
+        <label>
+            Password
+            <input type="password" name="password" minlength="8" required>
+        </label>
+        <label>
+            Role
+            <select name="role" required>
+                <option value="buyer">Buyer</option>
+                <option value="supplier">Supplier</option>
+            </select>
+        </label>
+        <button type="submit" class="btn">Sign Up</button>
+    </form>
+</section>
+{% endblock %}

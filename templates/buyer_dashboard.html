@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="grid two-col">
+    <article class="panel">
+        <h2>Post RFQ</h2>
+        <form method="post" action="{{ url_for('create_rfq') }}" class="form-grid">
+            <label>
+                Title
+                <input type="text" name="title" required>
+            </label>
+            <label>
+                Description
+                <textarea name="description" rows="4" required></textarea>
+            </label>
+            <label>
+                Quantity
+                <input type="number" min="1" name="quantity" required>
+            </label>
+            <label>
+                Deadline
+                <input type="datetime-local" name="deadline" required>
+            </label>
+            <button type="submit" class="btn">Publish RFQ</button>
+        </form>
+    </article>
+
+    <article class="panel">
+        <h2>My RFQs</h2>
+        {% if rfqs %}
+            <div class="stack">
+                {% for rfq in rfqs %}
+                    <div class="card">
+                        <h3>{{ rfq.title }}</h3>
+                        <p>{{ rfq.description }}</p>
+                        <p class="meta">Qty: {{ rfq.quantity }} | Deadline: {{ rfq.deadline }}</p>
+                        <p><span class="chip {{ rfq.status }}">{{ rfq.status }}</span></p>
+                        <a class="btn ghost" href="{{ url_for('buyer_rfq_quotes', rfq_id=rfq.rfq_id) }}">View Quotes</a>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="muted">No RFQs yet.</p>
+        {% endif %}
+    </article>
+</section>
+{% endblock %}
